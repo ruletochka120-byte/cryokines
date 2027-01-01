@@ -30,6 +30,14 @@ public class ModNetwork {
                 FrostTouchPacket::handle
         );
 
+        CHANNEL.registerMessage(
+                1,
+                FrozenEntityPacket.class,
+                FrozenEntityPacket::encode,
+                FrozenEntityPacket::decode,
+                FrozenEntityPacket::handle
+        );
+
         registered = true;
     }
 }
