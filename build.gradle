@@ -1,9 +1,27 @@
+buildscript {
+    repositories {
+        maven {
+            url = 'https://repo.spongepowered.org/maven'
+        }
+        maven {
+            url = 'https://maven.minecraftforge.net/'
+        }
+        gradlePluginPortal()
+    }
+
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
 plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
+
+apply plugin: 'org.spongepowered.mixin'
 
 version = '1.0.0'
 group = 'com.tantabas.magic'
@@ -18,6 +36,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
+
             mods {
                 tantabasmagic {
                     source sourceSets.main
@@ -30,8 +49,15 @@ minecraft {
     }
 }
 
+mixin {
+    add sourceSets.main, 'tantabasmagic.refmap.json'
+    config 'tantabasmagic.mixins.json'
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -45,7 +71,8 @@ jar {
             'Specification-Vendor': 'Tantabas',
             'Specification-Version': '1',
             'Implementation-Title': project.name,
-            'Implementation-Version': project.version
+            'Implementation-Version': project.version,
+            'MixinConfigs': 'tantabasmagic.mixins.json'
         ])
     }
 }
