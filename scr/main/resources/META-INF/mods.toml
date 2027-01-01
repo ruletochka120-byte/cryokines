@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tantabasmagic"
+version="1.0.0"
+displayName="Tantabas's Magic"
+authors="Tantabas"
+description='''
+A powerful ice magic mod.
+Master the power of absolute zero!
+'''
+
+[[dependencies.tantabasmagic]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tantabasmagic]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
