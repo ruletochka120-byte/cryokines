@@ -1,22 +1,43 @@
 package com.tantabas.magic.network;
 
-import net.minecraft.world.entity.Entity;
+import com.tantabas.magic.TantabasMagic;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
 
-public class FrozenEntitySync {
+public class ModNetwork {
 
-    public static final String FROZEN_TAG = "tantabasmagic_frozen";
+    private static final String PROTOCOL = "1";
 
-    public static void freeze(Entity entity) {
-        if (entity == null || entity.level().isClientSide()) {
-            return;
-        }
+    public static final SimpleChannel CHANNEL =
+            NetworkRegistry.newSimpleChannel(
+                    new ResourceLocation(TantabasMagic.MOD_ID, "main"),
+                    () -> PROTOCOL,
+                    PROTOCOL::equals,
+                    PROTOCOL::equals
+            );
 
-        entity.getPersistentData().putBoolean(FROZEN_TAG, true);
-        entity.setDeltaMovement(0, 0, 0);
-        entity.hurtMarked = true;
-    }
+    private static boolean registered = false;
 
-    public static boolean isFrozen(Entity entity) {
-        return entity.getPersistentData().getBoolean(FROZEN_TAG);
+    public static void register() {
+        if (registered) return;
+
+        CHANNEL.registerMessage(
+                0,
+                FrostTouchPacket.class,
+                FrostTouchPacket::encode,
+                FrostTouchPacket::decode,
+                FrostTouchPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                1,
+                FrozenEntityPacket.class,
+                FrozenEntityPacket::encode,
+                FrozenEntityPacket::decode,
+                FrozenEntityPacket::handle
+        );
+
+        registered = true;
     }
 }
