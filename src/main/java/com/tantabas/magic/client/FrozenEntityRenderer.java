@@ -5,7 +5,6 @@ import com.tantabas.magic.network.FrozenEntitySync;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -22,12 +21,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 )
 public class FrozenEntityRenderer {
 
-    private static final ResourceLocation ICE_TEXTURE =
-            new ResourceLocation(
-                    TantabasMagic.MOD_ID,
-                    "textures/entity/frozen_overlay.png"
-            );
-
     @SubscribeEvent
     public static void onRenderFrozenEntity(RenderLivingEvent.Post event) {
 
@@ -37,18 +30,22 @@ public class FrozenEntityRenderer {
             return;
         }
 
-        VertexConsumer vertex = event.getMultiBufferSource()
-                .getBuffer(RenderType.entityTranslucent(ICE_TEXTURE));
+        var renderer = event.getRenderer();
 
-        event.getRenderer().getModel().renderToBuffer(
+        VertexConsumer vertex = event.getMultiBufferSource()
+                .getBuffer(RenderType.entityTranslucent(
+                        renderer.getTextureLocation(entity)
+                ));
+
+        renderer.getModel().renderToBuffer(
                 event.getPoseStack(),
                 vertex,
                 event.getPackedLight(),
                 OverlayTexture.NO_OVERLAY,
-                0.55F,
-                0.85F,
+                0.35F,
+                0.75F,
                 1.0F,
-                0.85F
+                0.65F
         );
     }
 }
