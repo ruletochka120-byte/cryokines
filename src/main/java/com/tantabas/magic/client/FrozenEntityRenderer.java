@@ -1,7 +1,7 @@
 package com.tantabas.magic.client;
 
 import com.tantabas.magic.TantabasMagic;
-import com.tantabas.magic.events.FrozenEntityHandler;
+import com.tantabas.magic.network.FrozenEntitySync;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -24,8 +24,8 @@ public class FrozenEntityRenderer {
 
     private static final ResourceLocation ICE_TEXTURE =
             new ResourceLocation(
-                    "minecraft",
-                    "textures/block/packed_ice.png"
+                    TantabasMagic.MOD_ID,
+                    "textures/entity/frozen_overlay.png"
             );
 
     @SubscribeEvent
@@ -33,8 +33,7 @@ public class FrozenEntityRenderer {
 
         LivingEntity entity = event.getEntity();
 
-        if (!entity.getPersistentData().getBoolean(
-                FrozenEntityHandler.FROZEN_TAG)) {
+        if (!FrozenEntitySync.isFrozen(entity)) {
             return;
         }
 
@@ -49,7 +48,7 @@ public class FrozenEntityRenderer {
                 0.55F,
                 0.85F,
                 1.0F,
-                0.55F
+                0.85F
         );
     }
 }
