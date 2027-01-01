@@ -14,7 +14,7 @@ public class FrozenEntitySync {
         }
 
         entity.getPersistentData().putBoolean(FROZEN_TAG, true);
-        entity.setDeltaMovement(0, 0, 0);
+        
         entity.hurtMarked = true;
 
         for (ServerPlayer player :
