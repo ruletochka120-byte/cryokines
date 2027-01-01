@@ -11,8 +11,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -70,8 +70,7 @@ public class FrozenEntityRenderer {
         }
     }
 
-    private static class FrozenOverlayLayer
-            extends RenderLayer {
+    private static class FrozenOverlayLayer extends RenderLayer {
 
         private final LivingEntityRenderer renderer;
 
@@ -85,7 +84,7 @@ public class FrozenEntityRenderer {
                 PoseStack poseStack,
                 MultiBufferSource buffer,
                 int packedLight,
-                LivingEntity entity,
+                Entity entity,
                 float limbSwing,
                 float limbSwingAmount,
                 float partialTick,
@@ -93,12 +92,13 @@ public class FrozenEntityRenderer {
                 float netHeadYaw,
                 float headPitch
         ) {
-            if (!FrozenEntitySync.isFrozen(entity)) {
+            if (!(entity instanceof LivingEntity living)
+                    || !FrozenEntitySync.isFrozen(living)) {
                 return;
             }
 
             ResourceLocation texture =
-                    renderer.getTextureLocation(entity);
+                    renderer.getTextureLocation(living);
 
             VertexConsumer vertex = buffer.getBuffer(
                     RenderType.entityTranslucent(texture)
