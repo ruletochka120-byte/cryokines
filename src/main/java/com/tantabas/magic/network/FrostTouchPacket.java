@@ -1,15 +1,12 @@
 package com.tantabas.magic.network;
 
-import com.tantabas.magic.events.FrozenEntityHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
@@ -36,8 +33,7 @@ public class FrostTouchPacket {
             if (player == null) return;
 
             Vec3 start = player.getEyePosition();
-            Vec3 direction = player.getLookAngle();
-            Vec3 end = start.add(direction.scale(70.0));
+            Vec3 end = start.add(player.getLookAngle().scale(70.0));
 
             AABB searchBox = player.getBoundingBox()
                     .expandTowards(end.subtract(start))
@@ -57,21 +53,8 @@ public class FrostTouchPacket {
 
             if (hit == null) return;
 
-            Entity target = hit.getEntity();
-
-            if (target instanceof LivingEntity living) {
-
-                living.getPersistentData().putBoolean(
-                        FrozenEntityHandler.FROZEN_TAG,
-                        true
-                );
-
-                living.setDeltaMovement(Vec3.ZERO);
-                living.hurtMarked = true;
-
-                if (living instanceof Mob mob) {
-                    mob.setNoAi(true);
-                }
+            if (hit.getEntity() instanceof LivingEntity living) {
+                FrozenEntitySync.freeze(living);
             }
         });
 
