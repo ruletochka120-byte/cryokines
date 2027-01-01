@@ -15,8 +15,6 @@ import net.minecraftforge.fml.common.Mod;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.minecraft.client.model.EntityModel;
-
 @Mod.EventBusSubscriber(
         modid = TantabasMagic.MOD_ID,
         value = Dist.CLIENT,
@@ -31,10 +29,9 @@ public class FrozenEntityRenderer {
             );
 
     @SubscribeEvent
-    public static <T extends LivingEntity, M extends EntityModel<T>>
-    void onRenderFrozenEntity(RenderLivingEvent.Post<T, M> event) {
+    public static void onRenderFrozenEntity(RenderLivingEvent.Post event) {
 
-        T entity = event.getEntity();
+        LivingEntity entity = event.getEntity();
 
         if (!entity.getPersistentData().getBoolean(
                 FrozenEntityHandler.FROZEN_TAG)) {
