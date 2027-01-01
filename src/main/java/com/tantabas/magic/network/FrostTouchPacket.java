@@ -1,9 +1,8 @@
 package com.tantabas.magic.network;
 
+import com.tantabas.magic.events.FrozenEntityHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -61,14 +60,11 @@ public class FrostTouchPacket {
             Entity target = hit.getEntity();
 
             if (target instanceof LivingEntity living) {
-                living.addEffect(new MobEffectInstance(
-                        MobEffects.MOVEMENT_SLOWDOWN,
-                        Integer.MAX_VALUE,
-                        10,
-                        false,
-                        false,
+
+                living.getPersistentData().putBoolean(
+                        FrozenEntityHandler.FROZEN_TAG,
                         true
-                ));
+                );
 
                 living.setDeltaMovement(Vec3.ZERO);
                 living.hurtMarked = true;
